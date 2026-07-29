@@ -1,0 +1,42 @@
+# 试讲镜 LLM 配置模板
+#
+# 默认策略：先调用本机 OpenAI-compatible 服务；失败后回退到云端 API。
+# 复制为 llm.yaml 后修改模型名。llm.yaml 已被 .gitignore 排除。
+
+routing:
+  order:
+    - local
+    - deepseek
+
+providers:
+  local:
+    enabled: true
+    base_url: "http://127.0.0.1:11434/v1"
+    # 多数本地服务不校验此值，但 OpenAI-compatible 客户端需要一个非空占位。
+    api_key: "local"
+    models:
+      segmenter: "your-local-model"
+      judge: "your-local-model"
+      report: "your-local-model"
+    timeout_s: 180
+    request_retries: 0
+
+  deepseek:
+    enabled: true
+    base_url: "https://api.deepseek.com/v1"
+    api_key_env: "DEEPSEEK_API_KEY"
+    models:
+      segmenter: "replace-with-segmenter-model"
+      judge: "replace-with-judge-model"
+      report: "replace-with-report-model"
+    timeout_s: 120
+    request_retries: 2
+
+judge:
+  n_judges: 3
+  temperature: 0.6
+  max_retries: 2
+
+report:
+  temperature: 1
+  max_regenerations: 2

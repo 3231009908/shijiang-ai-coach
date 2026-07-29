@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "judge_input",
+  "description": "S4 LLM裁判标准输入。由 server 从 ASR+acoustic+segmenter 产物组装。",
+  "type": "object",
+  "required": ["schema_version", "rubric_version", "session", "transcript", "blayer", "stage_segments"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "rubric_version": {"type": "string", "description": "量规版本，如 v2-2026-07-23"},
+    "session": {
+      "type": "object",
+      "required": ["id", "topic", "duration_min", "fragment_mode"],
+      "properties": {
+        "id": {"type": "string"},
+        "topic": {"type": "string"},
+        "topic_id": {"type": ["string", "null"]},
+        "duration_min": {"type": "number"},
+        "fragment_mode": {"type": "boolean", "description": "true=片段练习，缺开场/收尾不做缺失惩罚"}
+      }
+    },
+    "transcript": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["start", "end", "text", "low_conf"],
+        "properties": {
+          "start": {"type": "number"}, "end": {"type": "number"},
+          "text": {"type": "string"},
+          "low_conf": {"type": "boolean", "description": "ASR置信度<0.90，裁判引用需置needs_audio_review"}
+        }
+      }
+    },
+    "blayer": {
+      "type": "object",
+      "required": ["speech_ratio", "cpm", "cpm_valid", "long_pause_3s_n", "low_conf_n"],
+      "properties": {
+        "speech_ratio": {"type": "number"},
+        "cpm": {"type": "number"},
+        "cpm_valid": {"type": "boolean"},
+        "long_pause_3s_n": {"type": "integer"},
+        "max_silence_s": {"type": "number"},
+        "low_conf_n": {"type": "integer"},
+        "filler_top5": {"type": "array", "items": {"type": "array"}},
+        "pause_spans": {"type": "array", "items": {"type": "object", "properties": {"start": {"type": "number"}, "end": {"type": "number"}}}}
+      }
+    },
+    "stage_segments": {"$ref": "stage_segmentation.schema.json#/properties/segments"},
+    "user_events": {
+      "type": "array",
+      "description": "用户侧事件：板书标记键/暂停等",
+      "items": {"type": "object", "required": ["type", "start"], "properties": {"type": {"enum": ["board_writing", "pause"]}, "start": {"type": "number"}, "end": {"type": "number"}}}
+    },
+    "reference": {
+      "type": ["object", "null"],
+      "description": "同课题参照资料（内部知识点清单）。禁止用于相似度计分。",
+      "properties": {"knowledge_points": {"type": "array", "items": {"type": "object", "required": ["id", "text", "core"], "properties": {"id": {"type": "string"}, "text": {"type": "string"}, "core": {"type": "boolean"}}}}}
+    }
+  }
+}

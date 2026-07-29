@@ -1,0 +1,8 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pyyaml>=6.0
+jsonschema>=4.21
+httpx>=0.27
+sse-starlette>=2.0
+python-multipart>=0.0.9
+# ffmpeg must be installed separately for browser-audio transcoding.

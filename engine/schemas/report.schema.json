@@ -1,0 +1,187 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "report",
+  "description": "S6 报告JSON，前端唯一消费对象。职责分工：所有数字/颜色/参考区间/维度名/参考档由 server 确定性写入（LLM 填了也会被覆盖）；LLM 只负责人话结论与四段式建议。呈现公理：结论先行数字退后；≤3建议+1焦点+必含1保持项；禁红色；三态诚实呈现。",
+  "type": "object",
+  "required": ["schema_version", "report_id", "session_id", "headline", "score_status", "data_quality", "focus", "suggestions", "keep", "sound_page", "content_page", "disclosure"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "report_id": {"type": "string"},
+    "session_id": {"type": "string"},
+    "headline": {
+      "type": "object",
+      "required": ["topic", "duration_text", "duration_level", "conclusion"],
+      "properties": {
+        "topic": {"type": "string", "description": "系统写入"},
+        "duration_text": {"type": "string", "description": "系统写入"},
+        "duration_level": {"$ref": "#/definitions/level", "description": "系统写入"},
+        "duration_note": {"type": "string", "description": "系统写入"},
+        "conclusion": {
+          "type": "string",
+          "minLength": 30,
+          "maxLength": 90,
+          "description": "LLM 写。一句话人话总评：整体判断+最大约束或亮点+下一轮方向。禁止出现任何阿拉伯数字或百分号——数字退后是硬公理。"
+        }
+      }
+    },
+    "score_status": {"enum": ["完整评分", "部分评分", "不适用"], "description": "系统写入，与裁判聚合一致"},
+    "data_quality": {
+      "type": "object",
+      "description": "系统写入。评估过程本身的可靠度，对用户可见——数据诚实优先于报告好看。",
+      "required": ["confidence", "judges_effective", "judges_total", "fallback_used"],
+      "properties": {
+        "confidence": {"enum": ["高", "中", "低"]},
+        "judges_effective": {"type": "integer"},
+        "judges_total": {"type": "integer"},
+        "fallback_used": {"type": "boolean", "description": "true=报告模型连续不合规，已降级为确定性模板报告"},
+        "needs_audio_review_n": {"type": "integer"},
+        "notice": {"type": ["string", "null"], "description": "可靠度不足时给用户的人话提示；充分时为 null"}
+      }
+    },
+    "ref_band": {
+      "oneOf": [{"type": "null"}, {
+        "type": "object", "required": ["band", "disclaimer_key"],
+        "properties": {"band": {"enum": ["A", "B", "C", "D", "E"]}, "basis": {"type": "string"}, "disclaimer_key": {"const": "band_internal_only"}}
+      }],
+      "description": "系统写入。仅本轮样本内相对位置，不对应官方分数线"
+    },
+    "radar": {
+      "oneOf": [{"type": "null"}, {"type": "object", "required": ["A1", "A2", "A3", "A4", "A5"], "additionalProperties": {"type": ["number", "null"]}}],
+      "description": "系统写入。score_status=部分评分时置null，前端改用维度条形+未覆盖标签"
+    },
+    "stage_bar": {
+      "type": "array",
+      "description": "系统写入全部字段。参考区间是校准资产，LLM 不得自行拟定。",
+      "items": {
+        "type": "object",
+        "required": ["stage", "start", "end", "ratio", "ref_range", "level"],
+        "properties": {
+          "stage": {"type": "string"}, "start": {"type": "number"}, "end": {"type": "number"},
+          "ratio": {"type": "number"},
+          "ref_range": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+          "level": {"$ref": "#/definitions/level"},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "focus": {"$ref": "#/definitions/suggestion"},
+    "suggestions": {"type": "array", "maxItems": 2, "items": {"$ref": "#/definitions/suggestion"}},
+    "keep": {
+      "type": "object",
+      "description": "必含的保持项，必须引用用户原话。",
+      "required": ["text", "quote", "t_start"],
+      "properties": {
+        "text": {"type": "string", "minLength": 20, "description": "写清做了什么教学动作+为什么值得保留"},
+        "quote": {"type": "string"}, "t_start": {"type": "number"}, "t_end": {"type": "number"}
+      }
+    },
+    "sound_page": {
+      "type": "object",
+      "required": ["metrics", "timeline", "pins"],
+      "properties": {
+        "metrics": {
+          "type": "array",
+          "description": "key/label/value_text/ref_text/level 全部由系统写入；LLM 只提供 headline 与可选 detail。",
+          "items": {
+            "type": "object",
+            "required": ["key", "label", "headline", "level"],
+            "properties": {
+              "key": {"enum": ["duration", "speech_ratio", "cpm", "long_pause", "max_silence", "filler"]},
+              "label": {"type": "string", "description": "系统写入的中文指标名"},
+              "headline": {"type": "string", "minLength": 8, "description": "LLM 写。一句人话结论，说明这个数意味着什么、该怎么办；不得只写指标名"},
+              "value_text": {"type": "string", "description": "系统写入的展示值，如 68%"},
+              "ref_text": {"type": "string", "description": "系统写入的参考区间，如 参考 72–90%"},
+              "level": {"$ref": "#/definitions/level"},
+              "detail": {"type": "string"}
+            }
+          }
+        },
+        "timeline": {"type": "array", "items": {"type": "object", "required": ["stage", "one_line"], "properties": {"stage": {"type": "string"}, "start": {"type": "number"}, "end": {"type": "number"}, "one_line": {"type": "string", "minLength": 8, "maxLength": 60}, "evidence": {"type": "array", "items": {"$ref": "#/definitions/quoteRef"}}}}},
+        "pins": {"type": "array", "items": {"type": "object", "required": ["id", "type", "t_start", "neutral_text"], "properties": {"id": {"type": "string"}, "type": {"enum": ["max_silence", "restart", "overtime", "pace"]}, "t_start": {"type": "number"}, "t_end": {"type": "number"}, "neutral_text": {"type": "string", "description": "中性描述且必须写出上下文位置，不得推断原因"}, "attribution": {"$ref": "#/definitions/attribution"}}}}
+      }
+    },
+    "content_page": {
+      "type": "object",
+      "required": ["dimensions"],
+      "properties": {
+        "dimensions": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": ["dim", "title_human", "covered", "one_line", "evidence"],
+            "properties": {
+              "dim": {"enum": ["A1", "A2", "A3", "A4", "A5"]},
+              "title_human": {"type": "string", "description": "系统写入的量规官方维度名，LLM 不得改写"},
+              "score": {"type": ["number", "null"]},
+              "covered": {"type": "boolean"},
+              "one_line": {"type": "string", "minLength": 12, "maxLength": 60, "description": "本次表现+具体证据特征+必要限制；不写“（证据：…）”这类冗余括注"},
+              "evidence": {"type": "array", "items": {"$ref": "#/definitions/quoteRef"}}
+            }
+          }
+        },
+        "knowledge_cards": {
+          "type": "array",
+          "description": "A2 知识风险。前端置于内容页首位，优先级高于覆盖清单与可借鉴卡。",
+          "items": {
+            "type": "object",
+            "required": ["quote", "text", "needs_audio_review"],
+            "properties": {
+              "quote": {"type": "string"},
+              "t_start": {"type": "number"},
+              "severity": {"enum": ["红线", "风险提示"]},
+              "text": {"type": "string", "description": "必须以“转写显示”开头；needs_audio_review 时须含回听/核对措辞"},
+              "needs_audio_review": {"type": "boolean"}
+            }
+          }
+        },
+        "coverage_checklist": {
+          "type": "array",
+          "description": "仅在会话带同课题参照资料时输出；无参照资料必须为空数组，不得凭空拟定知识点清单。",
+          "items": {"type": "object", "required": ["kp", "core", "covered"], "properties": {"kp": {"type": "string"}, "core": {"type": "boolean"}, "covered": {"type": "boolean"}, "quote": {"type": "string"}, "t_start": {"type": "number"}, "note": {"type": "string"}}}
+        },
+        "stage_compare": {"type": "object", "properties": {"available": {"type": "boolean"}}},
+        "borrowable_cards": {"type": "array", "items": {"type": "object", "required": ["text", "source_note"], "properties": {"text": {"type": "string"}, "source_note": {"type": "string", "description": "必含“永不计分”；禁“标准答案/正确讲法”"}}}}
+      }
+    },
+    "fragment_notice": {"type": ["string", "null"]},
+    "disclosure": {"type": "object", "required": ["unratable_text_key"], "properties": {"unratable_text_key": {"const": "audio_only_boundary"}}}
+  },
+  "definitions": {
+    "level": {"enum": ["green", "yellow", "orange"], "description": "绿=保持/黄=可优化/橙=优先处理，无红色"},
+    "quoteRef": {"type": "object", "required": ["quote", "t_start"], "properties": {"quote": {"type": "string"}, "t_start": {"type": "number"}, "t_end": {"type": "number"}, "comment": {"type": "string"}}},
+    "suggestion": {
+      "type": "object",
+      "description": "四段式：现象引用→为何重要→具体改法→练法",
+      "required": ["id", "page", "dim", "phenomenon", "why", "how", "drill"],
+      "properties": {
+        "id": {"type": "string"},
+        "page": {"enum": ["sound", "content"]},
+        "dim": {"enum": ["A1", "A2", "A3", "A4", "A5", "duration", "pace"], "description": "该建议针对的维度或声学议题。必填：焦点优先级校验以此为准，缺失会让优先级只能靠关键词猜。"},
+        "phenomenon": {
+          "type": "object",
+          "required": ["text", "quote", "t_start"],
+          "properties": {
+            "text": {"type": "string", "minLength": 10, "description": "先写可观察行为，再写发生位置或影响；不得写人格、能力或动机判断"},
+            "quote": {"type": "string"}, "t_start": {"type": "number"}, "t_end": {"type": "number"}
+          }
+        },
+        "why": {"type": "string", "minLength": 15, "description": "只讲最主要的一种影响：对考官理解/学生参与/课堂推进/考场完成度"},
+        "how": {"type": "string", "minLength": 15, "description": "下次可直接替换原做法的动作或句式"},
+        "drill": {"type": "string", "minLength": 15, "description": "必须含次数、时点、时长、触发条件或验收标准中的至少一项"}
+      }
+    },
+    "attribution": {
+      "type": "object",
+      "description": "归因确认：不替用户断言，选择后即时改写建议(S-012母版)",
+      "required": ["question", "options", "variants"],
+      "properties": {
+        "question": {"type": "string"},
+        "options": {"type": "array", "minItems": 2, "items": {"type": "string"}},
+        "prefill": {"type": ["string", "null"], "description": "P3板书标记键命中时预填"},
+        "variants": {"type": "object", "additionalProperties": {"type": "object", "required": ["how", "drill"], "properties": {"how": {"type": "string"}, "drill": {"type": "string"}}}}
+      }
+    }
+  }
+}

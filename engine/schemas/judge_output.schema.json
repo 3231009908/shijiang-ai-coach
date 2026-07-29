@@ -1,0 +1,116 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "judge_output",
+  "description": "S4 单裁判输出；n份逐维取中位数后同构存档。与 alayer_scores_full_v3 记录同构，线上判分可与校准数据直接对表。参考分由server按权重20/25/20/20/15计算，不由LLM产出。",
+  "type": "object",
+  "required": ["schema_version", "score_status", "pre_checks", "A_scores", "applicability", "evidence", "error_patterns", "confidence"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "score_status": {"enum": ["完整评分", "部分评分", "不适用"]},
+    "pre_checks": {
+      "type": "object",
+      "description": "强制前置查证：必须先完成并填写，再给分。抗判分虚高的主要装置。",
+      "required": ["knowledge_scan", "interaction_scan", "homework_slots", "high_score_justification"],
+      "properties": {
+        "knowledge_scan": {
+          "type": "string",
+          "minLength": 30,
+          "description": "核对过的定义/公式/单位/结论/教师对学生回答的反馈，以及发现的冲突数。0冲突时必须列出核对过的关键结论清单，以证明查过。"
+        },
+        "interaction_scan": {
+          "type": "string",
+          "minLength": 15,
+          "description": "提问次数、复述学生回答要点后再评价的次数、是否自问自答。"
+        },
+        "homework_slots": {
+          "oneOf": [
+            {"type": "null", "description": "录音未走到收尾环节时为 null，不等于无作业"},
+            {
+              "type": "object",
+              "required": ["action", "object", "output", "check"],
+              "properties": {
+                "action": {"type": "boolean"}, "object": {"type": "boolean"},
+                "output": {"type": "boolean"}, "check": {"type": "boolean"},
+                "note": {"type": "string"}
+              }
+            }
+          ]
+        },
+        "high_score_justification": {
+          "type": "string",
+          "minLength": 1,
+          "description": "任一维≥4.5时逐维说明凭哪条证据高于46条校准样本第80百分位；无≥4.5则填“无”。"
+        }
+      }
+    },
+    "A_scores": {
+      "type": "object",
+      "required": ["A1", "A2", "A3", "A4", "A5"],
+      "properties": {
+        "A1": {"$ref": "#/definitions/dimScore"}, "A2": {"$ref": "#/definitions/dimScore"},
+        "A3": {"$ref": "#/definitions/dimScore"}, "A4": {"$ref": "#/definitions/dimScore"},
+        "A5": {"$ref": "#/definitions/dimScore"}
+      }
+    },
+    "applicability": {
+      "type": "object",
+      "required": ["A1", "A2", "A3", "A4", "A5"],
+      "additionalProperties": {"enum": ["可观察", "未观察"]}
+    },
+    "evidence": {
+      "type": "object",
+      "description": "证据先行：每个可观察维度至少1条；未观察维度为空数组",
+      "required": ["A1", "A2", "A3", "A4", "A5"],
+      "additionalProperties": {"type": "array", "items": {"$ref": "#/definitions/evidenceItem"}}
+    },
+    "error_patterns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["pattern", "quote"],
+        "properties": {
+          "pattern": {"enum": ["停顿黑洞", "语速失控", "作业缺失/仪式化", "句子粘连/语病", "口误重启", "作业笼统", "互动空转", "知识性错误", "心理素质失态"]},
+          "quote": {"type": "string"}, "t_start": {"type": "number"}, "note": {"type": "string"}
+        }
+      }
+    },
+    "knowledge_flags": {
+      "type": "array",
+      "description": "A2红线前置检查：公式/定义/单位/结论/教师反馈一致性",
+      "items": {
+        "type": "object",
+        "required": ["quote", "issue", "severity", "needs_audio_review"],
+        "properties": {
+          "quote": {"type": "string"}, "t_start": {"type": "number"},
+          "issue": {"type": "string"},
+          "severity": {"enum": ["红线", "风险提示"]},
+          "needs_audio_review": {"type": "boolean"}
+        }
+      }
+    },
+    "stage_quality": {
+      "type": "array",
+      "items": {"type": "object", "required": ["stage", "one_line"], "properties": {"stage": {"type": "string"}, "one_line": {"type": "string", "maxLength": 60}}}
+    },
+    "confidence": {"enum": ["高", "中", "低"]}
+  },
+  "definitions": {
+    "dimScore": {
+      "oneOf": [
+        {"type": "number", "minimum": 1, "maximum": 5, "multipleOf": 0.5},
+        {"type": "null"}
+      ]
+    },
+    "evidenceItem": {
+      "type": "object",
+      "required": ["quote", "t_start", "comment", "asr_reliability", "needs_audio_review"],
+      "properties": {
+        "quote": {"type": "string"},
+        "t_start": {"type": "number"}, "t_end": {"type": "number"},
+        "comment": {"type": "string"},
+        "asr_reliability": {"enum": ["高", "中", "低"]},
+        "needs_audio_review": {"type": "boolean"}
+      }
+    }
+  }
+}

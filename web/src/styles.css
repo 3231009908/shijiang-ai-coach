@@ -1,0 +1,11 @@
+/* 样式入口。顺序固定，禁止在下面追加零散规则：
+   tokens → base → primitives → layout → components → pages → report → responsive */
+
+@import './styles/tokens.css';
+@import './styles/base.css';
+@import './styles/primitives.css';
+@import './styles/layout.css';
+@import './styles/components.css';
+@import './styles/pages.css';
+@import './styles/report.css';
+@import './styles/responsive.css';

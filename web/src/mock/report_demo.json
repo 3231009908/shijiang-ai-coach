@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "report_id": "demo-001",
+  "session_id": "demo-session",
+  "headline": {
+    "topic": "小数的意义",
+    "duration_text": "12分06秒",
+    "duration_level": "orange",
+    "duration_note": "超出10分钟上限——真实考场会被打断，收尾环节可能来不及展示（实讲12分06秒）",
+    "conclusion": "整体是一堂结构完整、互动密集的课，主要风险是时间——真实考场你会在小结前被打断。"
+  },
+  "score_status": "完整评分",
+  "data_quality": {
+    "confidence": "高",
+    "judges_effective": 3,
+    "judges_total": 3,
+    "fallback_used": false,
+    "needs_audio_review_n": 0,
+    "notice": null
+  },
+  "ref_band": {"band": "B", "basis": "本轮46条校准候选参考分分位", "disclaimer_key": "band_internal_only"},
+  "radar": {"A1": 4.5, "A2": 4.0, "A3": 4.5, "A4": 3.5, "A5": 3.5},
+  "stage_bar": [
+    {"stage": "导入", "start": 0, "end": 130, "ratio": 0.18, "ref_range": [0.08, 0.15], "level": "yellow"},
+    {"stage": "新授", "start": 130, "end": 590, "ratio": 0.63, "ref_range": [0.45, 0.6], "level": "yellow"},
+    {"stage": "巩固", "start": 590, "end": 680, "ratio": 0.12, "ref_range": [0.15, 0.25], "level": "yellow"},
+    {"stage": "小结收尾", "start": 680, "end": 726, "ratio": 0.07, "ref_range": [0.05, 0.12], "level": "green"}
+  ],
+  "focus": {
+    "id": "f1", "page": "sound", "dim": "duration",
+    "phenomenon": {"text": "新授环节里对计数单位做了两轮几乎相同的论证，第二轮结束时已经越过十分钟线。", "quote": "也就是说，把1平均分成10份，每一份就是十分之一……我们再来看，把1平均分成10份", "t_start": 295, "t_end": 390},
+    "why": "超时在真实考场有硬后果：你会在小结前被打断，收尾与作业根本没有展示机会。",
+    "how": "删掉第二轮论证，直接接练习；省下的约九十秒还给巩固环节。",
+    "drill": "下次带计时器练：新授一过6分钟就强制转巩固，讲不完也转，录完核对小结是否讲完整。"
+  },
+  "suggestions": [
+    {
+      "id": "s2", "page": "content", "dim": "A3",
+      "phenomenon": {"text": "提问之后你直接说出了答案，没有留出学生回应的位置。", "quote": "这一份是多少呢？对，是十分之一", "t_start": 192, "t_end": 198},
+      "why": "自问自答会被看作互动走过场，复述学生答案再评价才是互动维度的关键得分动作。",
+      "how": "提问后停两秒，用“哦，你说是十分之一，为什么呢”的句式接住假想学生的回答。",
+      "drill": "挑3个核心提问，每个都按停两秒、复述、追问走一遍，回听时逐步打勾。"
+    },
+    {
+      "id": "s3", "page": "sound", "dim": "A4",
+      "phenomenon": {"text": "“就是”成了几乎所有句子的起手词，集中出现在新授段。", "quote": "就是说，就是把1平均分……", "t_start": 305, "t_end": 312},
+      "why": "单个口头禅高频出现，会让考官把力气花在形式上而不是你的推导。",
+      "how": "下次只盯“就是”这一个词，其他口头禅先放着不管。",
+      "drill": "练习时每说一次“就是”在纸上画一道，目标是下次减半。"
+    }
+  ],
+  "keep": {
+    "text": "你复述了“学生”的错误答案再引导纠正，而不是直接给出正确答案——这是互动里最难得的动作，继续保留。",
+    "quote": "哦，你觉得0.5比0.50小？我们一起来看看",
+    "t_start": 550, "t_end": 562
+  },
+  "sound_page": {
+    "metrics": [
+      {"key": "duration", "label": "试讲时长", "headline": "超出十分钟上限，真实考场此刻会被打断，收尾来不及展示", "value_text": "12分06秒", "ref_text": "考场上限 10 分钟", "level": "orange", "detail": "超时主要来自新授环节的重复论证，见首要焦点。"},
+      {"key": "speech_ratio", "label": "发声占比", "headline": "大部分时间课堂都有声音，节奏是连贯的", "value_text": "81%", "ref_text": "参考 72–90%", "level": "green"},
+      {"key": "cpm", "label": "表达语速", "headline": "语速在容易跟随的区间，考官跟得上你的推导", "value_text": "约 238 字/分", "ref_text": "舒适区 180–260", "level": "green"},
+      {"key": "long_pause", "label": "长停顿", "headline": "没有出现密集的长停顿，环节衔接是连续的", "value_text": "4 次", "ref_text": "参考 ≤8 次 / 10 分钟", "level": "green"},
+      {"key": "max_silence", "label": "最长静默", "headline": "有一段较长的安静，位置在宣布例题之后", "value_text": "28.0 秒", "ref_text": "超过 15 秒会单独标注", "level": "yellow", "detail": "见下方图钉，请确认当时的动作。"},
+      {"key": "filler", "label": "高频口头禅", "headline": "一个连接词占据了大部分衔接位置，考官容易注意到形式", "value_text": "“就是” 20 次", "ref_text": "仅作提示，不计入评分", "level": "yellow"}
+    ],
+    "timeline": [
+      {"stage": "导入", "start": 0, "end": 130, "one_line": "复习引入自然，但两个复习问题略重复", "evidence": [{"quote": "上节课我们认识了分数……", "t_start": 12, "t_end": 20}]},
+      {"stage": "新授", "start": 130, "end": 590, "one_line": "推导完整，但同一论证重复了两轮", "evidence": [{"quote": "把1平均分成10份，每一份就是十分之一", "t_start": 295, "t_end": 305}]},
+      {"stage": "巩固", "start": 590, "end": 680, "one_line": "练习紧凑，指令清楚，学生有独立完成的时间", "evidence": []},
+      {"stage": "小结收尾", "start": 680, "end": 726, "one_line": "有小结有作业，作业还缺少产出与检查要求", "evidence": [{"quote": "回家找一找生活中的小数", "t_start": 710, "t_end": 715}]}
+    ],
+    "pins": [
+      {
+        "id": "pin1", "type": "max_silence", "t_start": 402, "t_end": 430,
+        "neutral_text": "宣布例题之后有一段较长的安静",
+        "attribution": {
+          "question": "当时你在？",
+          "options": ["写板书", "卡住了", "其他"],
+          "prefill": "写板书",
+          "variants": {
+            "写板书": {"how": "边写边说，把正在写的关键词同步念出来，让课堂声音不断。", "drill": "单独录一次板书段，回听这段安静是否缩短到五秒以内。"},
+            "卡住了": {"how": "把这处前后两句合成一个固定讲解单元，先说结论再补理由。", "drill": "不看稿连续复述这个单元3遍，每遍保持同一顺序。"},
+            "其他": {"how": "先回听这一段写下当时的实际动作，再选用与该动作匹配的讲述方式。", "drill": "重录同一处，对照前后两版确认安静时段是否缩短。"}
+          }
+        }
+      }
+    ]
+  },
+  "content_page": {
+    "dimensions": [
+      {"dim": "A1", "title_human": "教学目标与结构——这堂课的骨架", "score": 4.5, "covered": true, "one_line": "六环节完整、推进自然，唯新授偏长挤压了巩固。", "evidence": [{"quote": "首先请同学们回忆……", "t_start": 12, "comment": "复习导入衔接自然"}]},
+      {"dim": "A2", "title_human": "知识讲解——讲得对不对", "score": 4.0, "covered": true, "one_line": "概念与例子准确，计数单位的推导有完整链条。", "evidence": [{"quote": "把1平均分成10份，每一份是十分之一，也就是0.1", "t_start": 295, "comment": "核心概念表述准确"}]},
+      {"dim": "A3", "title_human": "课堂互动——学生在你的课里吗", "score": 4.5, "covered": true, "one_line": "提问密集且能复述学生答案，个别提问自问自答。", "evidence": [{"quote": "哦，你觉得0.5比0.50小？我们一起来看看", "t_start": 550, "comment": "复述错误答案再引导，高质量互动"}]},
+      {"dim": "A4", "title_human": "语言表达——说得清不清楚", "score": 3.5, "covered": true, "one_line": "整体流畅无语病，但“就是”几乎成了固定起手词。", "evidence": [{"quote": "就是说，就是把1平均分……", "t_start": 305, "comment": "口头禅集中在新授段"}]},
+      {"dim": "A5", "title_human": "收尾与作业——这堂课怎么结束的", "score": 3.5, "covered": true, "one_line": "有小结有作业，但作业缺少产出与检查两槽。", "evidence": [{"quote": "回家找一找生活中的小数", "t_start": 710, "comment": "有动作和对象，缺产出（记录下来）与检查（下节课分享）"}]}
+    ],
+    "knowledge_cards": [],
+    "coverage_checklist": [
+      {"kp": "小数与分数的关系", "core": true, "covered": true, "quote": "每一份就是十分之一，也就是0.1", "t_start": 295},
+      {"kp": "小数的计数单位", "core": true, "covered": true, "quote": "0.1就是小数的计数单位", "t_start": 350},
+      {"kp": "生活中的小数举例", "core": false, "covered": false, "note": "非必需，时间紧可略"}
+    ],
+    "stage_compare": {"available": false},
+    "borrowable_cards": [
+      {"text": "同课题的一种常见处理：用米尺实物引入“把1米平均分成10份”，让抽象的平均分可触摸。", "source_note": "参照·常见处理，非必须，永不计分"}
+    ]
+  },
+  "fragment_notice": null,
+  "disclosure": {"unratable_text_key": "audio_only_boundary"}
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "stage_segmentation",
+  "description": "S3 环节切分输出。考务/非教学段标'其他'并在B层统计前剔除（手册修订#7）。",
+  "type": "object",
+  "required": ["schema_version", "segments", "fragment_detected"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["stage", "start", "end"],
+        "properties": {
+          "stage": {"enum": ["开场", "导入", "新授", "巩固", "小结收尾", "其他"]},
+          "start": {"type": "number", "minimum": 0},
+          "end": {"type": "number", "exclusiveMinimum": 0},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "fragment_detected": {"type": "boolean", "description": "未检出开场→片段模式提示"}
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "version": "sample-v1",
+  "note": "公开样例题库；仅用于首次运行与界面演示。",
+  "default_requirements": [
+    "试讲时间约 10 分钟",
+    "教学过程需有互动环节",
+    "有小结与作业布置",
+    "条理清晰，讲解准确"
+  ],
+  "topics": [
+    {
+      "id": "rectangle_perimeter",
+      "title": "长方形的周长",
+      "grade": "三年级上册",
+      "kp_available": false
+    },
+    {
+      "id": "fraction_intro",
+      "title": "分数的初步认识",
+      "grade": "三年级上册",
+      "kp_available": false
+    },
+    {
+      "id": "parallelogram_area",
+      "title": "平行四边形的面积",
+      "grade": "五年级上册",
+      "kp_available": false
+    }
+  ]
+}

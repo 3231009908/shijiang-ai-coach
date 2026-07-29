@@ -1,0 +1,593 @@
+/* 原语层：全站可复用的视觉零件。
+   核心是「内容类型视觉签名」——同一类内容在任何页面都长同一个样，
+   用户学一次就能分辨结论 / 数值 / 原话 / 行动 / 风险 / 参照 / 空值。 */
+
+/* ════════════════════════════════════════════════════════
+   1. 文字角色
+   ════════════════════════════════════════════════════════ */
+
+/* 小标签：中文、不大写、不使用主色，避免和 CTA 抢注意力 */
+.eyebrow {
+  display: block;
+  color: var(--ink-meta);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-label);
+  line-height: 1.4;
+}
+
+.lede {
+  max-width: var(--measure);
+  color: var(--ink-soft);
+  font-size: var(--fs-h3);
+  line-height: 1.68;
+}
+
+.meta {
+  color: var(--ink-meta);
+  font-size: var(--fs-label);
+  line-height: 1.5;
+}
+
+.micro {
+  color: var(--ink-meta);
+  font-size: var(--fs-micro);
+  line-height: 1.45;
+}
+
+/* ════════════════════════════════════════════════════════
+   2. 章节标题：大号编号 + 中文标题，无英文 eyebrow、无导读段
+   ════════════════════════════════════════════════════════ */
+
+.sect-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-5);
+  padding-bottom: var(--sp-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.sect-head__no {
+  flex: none;
+  color: var(--line-strong);
+  font-family: var(--font-num);
+  font-size: 24px;
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.sect-head h2 {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+/* 标题右侧的中性计数（如「12 条证据」），不是说明文字 */
+.sect-head__count {
+  flex: none;
+  color: var(--ink-meta);
+  font-size: var(--fs-label);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 页面级标题 */
+.page-head { margin-bottom: var(--sp-6); }
+.page-head h1 { margin: var(--sp-2) 0 var(--sp-3); }
+.page-head .lede { margin: 0; }
+
+/* ════════════════════════════════════════════════════════
+   3. 卡片：只有这一档真正的卡片，禁止卡片套卡片
+   ════════════════════════════════════════════════════════ */
+
+/* 一级：结论层。白底 + 阴影，用于承载判断与主要内容 */
+.card-1 {
+  padding: var(--sp-5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--paper);
+  box-shadow: var(--shadow-sm);
+}
+
+/* 二级数据层与三级证据层不设通用卡片类：
+   数据层由 .v-data-row 与各组件自有表面表达，证据层统一由 .v-quote 表达，
+   避免再出现「白卡片里套白卡片」。 */
+
+/* ════════════════════════════════════════════════════════
+   4. 内容类型视觉签名
+   ════════════════════════════════════════════════════════ */
+
+/* 结论 / 判断：最大可读字块，深墨，无任何装饰 */
+.v-conclusion {
+  color: var(--ink);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+  line-height: 1.55;
+  letter-spacing: var(--ls-heading);
+}
+
+.v-conclusion--lg {
+  font-size: clamp(18px, 1.9vw, 23px);
+  line-height: 1.5;
+}
+
+/* 数值行：等宽数字独立成行，与结论文字物理分离——
+   数字不领先于结论，但也不再是挤在括号里的小字。 */
+.v-data-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: 1px dashed var(--line-strong);
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+.v-data-row > b {
+  color: var(--ink);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-medium);
+}
+
+.v-data-row > span {
+  color: var(--ink-meta);
+  font-size: var(--fs-label);
+}
+
+/* 用户原话证据：左竖线 + 引号 + 时间戳，可点击跳音频。
+   这是产品差异化主张的载体，样式全站唯一。 */
+.v-quote {
+  display: block;
+  width: 100%;
+  padding: var(--sp-2) 0 var(--sp-2) var(--sp-4);
+  border: 0;
+  border-left: 3px solid var(--accent-line);
+  border-radius: 0 var(--r-xs) var(--r-xs) 0;
+  text-align: left;
+  transition: border-color .16s ease, background .16s ease;
+}
+
+.v-quote:hover {
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.v-quote > q {
+  display: block;
+  color: var(--ink-body);
+  font-size: var(--fs-body);
+  line-height: 1.66;
+  quotes: "“" "”";
+}
+
+.v-quote > time,
+.v-quote__time {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  margin-top: var(--sp-1);
+  color: var(--accent);
+  font-family: var(--font-num);
+  font-size: var(--fs-micro);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+}
+
+.v-quote:hover .v-quote__time { color: var(--accent-deep); }
+
+/* 证据下的系统评语，比原话更轻 */
+.v-quote-note {
+  margin: var(--sp-2) 0 0 calc(var(--sp-4) + 3px);
+  color: var(--ink-soft);
+  font-size: var(--fs-label);
+  line-height: 1.6;
+}
+
+/* 需要你行动：主色描边 + 实心按钮，全站只有这类内容用主色块 */
+.v-action {
+  padding: var(--sp-5);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--r-md);
+  background: linear-gradient(160deg, var(--accent-soft), var(--paper) 70%);
+}
+
+/* 风险 / 需回听：左粗色条 + 警示图标 */
+.v-risk {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-4) var(--sp-4) var(--sp-4);
+  border: 1px solid var(--orange-line);
+  border-left: 4px solid var(--orange);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: var(--orange-soft);
+}
+
+.v-risk--soft {
+  border-color: var(--yellow-line);
+  border-left-color: var(--yellow);
+  background: var(--yellow-soft);
+}
+
+.v-risk__icon { color: var(--orange); }
+.v-risk--soft .v-risk__icon { color: var(--yellow); }
+
+/* 参照材料（永不计分）：虚线边框 + 紫色标签。
+   视觉上直接说明「这不算你的分」，与评价三色不共用色域。 */
+.v-ref {
+  padding: var(--sp-4);
+  border: 1px dashed var(--ref-line);
+  border-radius: var(--r-sm);
+  background: var(--ref-soft);
+}
+
+.v-ref__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  margin-bottom: var(--sp-2);
+  padding: 2px var(--sp-2);
+  border-radius: var(--r-xs);
+  color: var(--ref);
+  background: var(--paper);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-label);
+}
+
+/* 空值 / 未覆盖：纯灰 + 明确标签，绝不伪装成有数据 */
+.v-void {
+  color: var(--ink-meta);
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      transparent, transparent 5px,
+      rgba(124, 136, 156, .07) 5px, rgba(124, 136, 156, .07) 10px
+    );
+}
+
+.v-void__label {
+  display: inline-block;
+  padding: 2px var(--sp-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-xs);
+  color: var(--ink-meta);
+  background: var(--paper);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-bold);
+}
+
+/* ════════════════════════════════════════════════════════
+   5. 按钮
+   ════════════════════════════════════════════════════════ */
+
+.btn {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-5);
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  color: #fff;
+  background: var(--accent);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background .16s ease, border-color .16s ease, color .16s ease;
+}
+
+.btn:hover:not(:disabled) { color: #fff; background: var(--accent-deep); }
+
+.btn--lg {
+  min-height: 52px;
+  padding: var(--sp-4) var(--sp-6);
+  font-size: var(--fs-h3);
+}
+
+.btn--sm {
+  min-height: 34px;
+  padding: var(--sp-2) var(--sp-3);
+  font-size: var(--fs-label);
+}
+
+.btn--ghost {
+  color: var(--ink-body);
+  border-color: var(--line-strong);
+  background: var(--paper);
+}
+.btn--ghost:hover:not(:disabled) {
+  color: var(--accent-deep);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.btn--quiet {
+  color: var(--ink-soft);
+  background: none;
+}
+.btn--quiet:hover:not(:disabled) { color: var(--accent); background: var(--accent-soft); }
+
+.btn--stop { background: var(--orange); }
+.btn--stop:hover:not(:disabled) { background: #974315; }
+
+/* 深色舞台上的按钮 */
+.btn--on-stage {
+  color: var(--stage);
+  background: #fff;
+}
+.btn--on-stage:hover:not(:disabled) { color: var(--stage); background: rgba(255, 255, 255, .86); }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+.btn-row--center { justify-content: center; }
+
+/* ════════════════════════════════════════════════════════
+   6. 状态点 / 标签 / chip
+   ════════════════════════════════════════════════════════ */
+
+.dot {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+.dot--green { background: var(--green); }
+.dot--yellow { background: var(--yellow); }
+.dot--orange { background: var(--orange); }
+
+/* 语义标签：底色 + 同色系文字，不用大写英文 */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: 3px var(--sp-2);
+  border-radius: var(--r-xs);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-label);
+  white-space: nowrap;
+}
+.tag--green { color: var(--green); background: var(--green-soft); }
+.tag--yellow { color: var(--yellow); background: var(--yellow-soft); }
+.tag--orange { color: var(--orange); background: var(--orange-soft); }
+.tag--neutral { color: var(--ink-soft); background: var(--sunken-deep); }
+.tag--accent { color: var(--accent-deep); background: var(--accent-soft); }
+
+/* chip：中性事实条目，描边而非填充 */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  color: var(--ink-soft);
+  font-size: var(--fs-label);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.chip-row { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+
+/* ════════════════════════════════════════════════════════
+   7. 指标块：大号数值 + 小号标签（数值不领先于结论，见 .metric-card）
+   ════════════════════════════════════════════════════════ */
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.stat__label {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--ink-meta);
+  font-size: var(--fs-label);
+  line-height: 1.3;
+}
+
+.stat__value {
+  color: var(--ink);
+  font-family: var(--font-num);
+  font-size: 21px;
+  font-weight: var(--fw-medium);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+/* ════════════════════════════════════════════════════════
+   8. 详情层：ⓘ 提示。所有合规声明、免责、口径说明都走这里，
+      不占据展示层版面。
+   ════════════════════════════════════════════════════════ */
+
+.infotip { position: relative; display: inline-flex; vertical-align: middle; }
+
+.infotip__btn {
+  display: grid;
+  width: 16px;
+  height: 16px;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--ink-meta);
+  background: var(--paper);
+  font-size: 10px;
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  transition: color .16s ease, border-color .16s ease, background .16s ease;
+}
+
+.infotip__btn:hover,
+.infotip__btn[aria-expanded="true"] {
+  color: var(--accent);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.infotip__panel {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + var(--sp-2));
+  left: 50%;
+  width: max-content;
+  max-width: 300px;
+  padding: var(--sp-3) var(--sp-4);
+  transform: translateX(-50%);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  color: var(--ink-body);
+  background: var(--paper);
+  box-shadow: var(--shadow-md);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-regular);
+  line-height: 1.65;
+  letter-spacing: 0;
+  text-align: left;
+  white-space: normal;
+}
+
+/* 贴左/贴右变体，避免在容器边缘被裁切 */
+.infotip__panel--start { left: 0; transform: none; }
+.infotip__panel--end { right: 0; left: auto; transform: none; }
+
+/* 深色舞台内的 ⓘ */
+.on-stage .infotip__btn {
+  color: var(--stage-meta);
+  border-color: var(--stage-line);
+  background: rgba(255, 255, 255, .06);
+}
+.on-stage .infotip__btn:hover,
+.on-stage .infotip__btn[aria-expanded="true"] {
+  color: #fff;
+  border-color: rgba(255, 255, 255, .5);
+  background: rgba(255, 255, 255, .16);
+}
+
+/* ════════════════════════════════════════════════════════
+   9. 折叠：只用于「验证结论的原始证据与数字明细」
+   ════════════════════════════════════════════════════════ */
+
+.disclosure {
+  border-top: 1px solid var(--line);
+  margin-top: var(--sp-5);
+}
+
+.disclosure > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3) 0;
+  color: var(--ink-soft);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+  transition: color .16s ease;
+}
+
+.disclosure > summary:hover { color: var(--accent); }
+
+.disclosure__chevron {
+  flex: none;
+  color: var(--ink-faint);
+  transition: transform .18s ease;
+}
+.disclosure[open] > summary .disclosure__chevron { transform: rotate(90deg); }
+
+.disclosure__count {
+  margin-left: auto;
+  color: var(--ink-meta);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-regular);
+  font-variant-numeric: tabular-nums;
+}
+
+.disclosure__body { padding: var(--sp-2) 0 var(--sp-5); }
+
+/* ════════════════════════════════════════════════════════
+   10. 空态 / 加载 / 错误
+   ════════════════════════════════════════════════════════ */
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-3);
+  max-width: 520px;
+  margin: var(--sp-9) auto;
+  padding: var(--sp-7) var(--sp-5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--paper);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+
+.empty > p { color: var(--ink-soft); }
+
+/* 行内空态：一行短句，不做长篇解释 */
+.empty-note {
+  padding: var(--sp-4);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-sm);
+  color: var(--ink-meta);
+  font-size: var(--fs-label);
+  text-align: center;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  min-height: 44vh;
+  color: var(--ink-soft);
+  font-size: var(--fs-h3);
+}
+
+.loading::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--line-strong);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.form-error {
+  padding: var(--sp-3) var(--sp-4);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 var(--r-xs) var(--r-xs) 0;
+  color: var(--orange);
+  background: var(--orange-soft);
+  font-size: var(--fs-label);
+}
+
+/* 中性提示条（非评价，仅陈述边界或状态） */
+.notice {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--yellow-line);
+  border-radius: var(--r-sm);
+  background: var(--yellow-soft);
+  color: var(--ink-body);
+  font-size: var(--fs-label);
+  line-height: 1.6;
+}
+
+.notice__icon { color: var(--yellow); }

@@ -1,0 +1,37 @@
+# 试讲镜 ASR 配置模板
+#
+# 默认策略：本地 FunASR 优先；本地服务不可用时回退到阿里云百炼 Fun-ASR。
+# 复制为 asr.yaml 后按实际环境修改。asr.yaml 已被 .gitignore 排除。
+
+routing:
+  order:
+    - local_funasr
+    - aliyun_fun_asr
+
+low_conf_threshold: 0.90
+timestamp_tolerance_seconds: 0.05
+
+backends:
+  local_funasr:
+    type: funasr_openai
+    enabled: true
+    # 避免与本项目 FastAPI 默认的 8000 端口冲突。
+    base_url: "http://127.0.0.1:8001/v1"
+    model: "fun-asr-nano"
+    response_format: "verbose_json"
+    language: "zh"
+    timeout_seconds: 900
+
+  aliyun_fun_asr:
+    type: aliyun_fun_asr
+    # 填好环境变量后改为 true。
+    enabled: false
+    api_key_env: "DASHSCOPE_API_KEY"
+    workspace_id_env: "ALIYUN_BAILIAN_WORKSPACE_ID"
+    region: "cn-beijing"
+    model: "fun-asr"
+    language: "zh"
+    channel_id: 0
+    diarization_enabled: false
+    poll_interval_seconds: 1.5
+    timeout_seconds: 900

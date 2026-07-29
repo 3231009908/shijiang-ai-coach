@@ -1,0 +1,87 @@
+/* 布局层：应用外壳与全局导航。 */
+
+.app {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--sp-6) var(--sp-9);
+}
+
+/* ── 顶栏 ─────────────────────────────────────────────── */
+.topnav {
+  position: sticky;
+  z-index: 50;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  min-height: 68px;
+  margin-bottom: var(--sp-7);
+  border-bottom: 1px solid var(--line);
+  background: rgba(244, 246, 250, .86);
+  backdrop-filter: blur(14px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  color: var(--ink);
+}
+
+.brand:hover { color: var(--ink); }
+
+.brand__mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: var(--r-sm);
+  color: #fff;
+  background: var(--stage);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+}
+
+.brand__name {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-heading);
+  line-height: 1.15;
+}
+
+.brand__name > small {
+  color: var(--ink-meta);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--ls-label);
+}
+
+.nav-links { display: flex; gap: var(--sp-1); }
+
+.nav-links > a {
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-sm);
+  color: var(--ink-soft);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+  transition: color .16s ease, background .16s ease;
+}
+
+.nav-links > a:hover { color: var(--ink); background: var(--sunken-deep); }
+.nav-links > a.is-on { color: var(--accent-deep); background: var(--accent-soft); }
+
+/* ── 通用页面骨架 ─────────────────────────────────────── */
+.page { display: grid; gap: var(--sp-8); }
+
+/* 居中的窄页（抽题、备课、录音、处理中） */
+.page--narrow {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.stack { display: grid; gap: var(--sp-4); }
+.stack--lg { display: grid; gap: var(--sp-6); }
+.stack--sm { display: grid; gap: var(--sp-2); }

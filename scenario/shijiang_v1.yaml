@@ -1,0 +1,31 @@
+# 试讲场景定义 v1（场景=YAML，引擎可迁移性）
+# 手册v1 §1.2：全流程状态机，各环节可跳过；v1只做试讲深评，结构化/答辩暂不启用。
+scenario_id: shijiang_v1
+name: 小学数学试讲（单环节模拟）
+states:
+  - id: draw
+    name: 抽题
+    skippable: false          # 可换题/自选，但必须有题
+    config: {redraw_hint_after: 3}
+  - id: prep
+    name: 备课
+    skippable: true
+    timer_min: 20
+    warn_at_min: [5, 1]
+    overtime_extension_min: 5  # 可延时一次，标记 prep_overtime
+    evaluation: none           # 仅计时
+  - id: lecture
+    name: 试讲
+    skippable: false
+    timer_min: 10
+    warn_at_min: [1, 0]        # 9:00黄、10:00橙，不自动截断
+    min_duration_min: 2        # 低于→fragment_mode 确认
+    evaluation: deep
+    user_events: [board_writing, pause]
+  - id: processing
+    name: 分析生成
+    pipeline: [asr, acoustic, segmenter, judge, patterns, report]
+  - id: done
+    name: 报告
+# 预留（数据未覆盖，禁用）：
+disabled_states: [structured_qa, defense]

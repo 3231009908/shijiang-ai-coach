@@ -1,0 +1,888 @@
+/* 报告页。视觉分工：
+   深色舞台承载「结论」，白色文档区承载「证据与明细」，
+   两者的明度反差本身就是最强的主次信号。 */
+
+.report {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--sp-6);
+}
+
+/* ════════════════════════════════════════════════════════
+   左侧栏：目录 + 原音播放器，贴最左、占满可视高度
+   ════════════════════════════════════════════════════════ */
+
+.report-rail {
+  position: sticky;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  max-height: calc(100vh - 100px);
+  padding: var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--paper);
+  box-shadow: var(--shadow-sm);
+}
+
+.report-rail__nav {
+  display: grid;
+  gap: 2px;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.report-rail__nav > a {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-sm);
+  color: var(--ink-soft);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+  transition: color .16s ease, background .16s ease;
+}
+
+.report-rail__nav > a > i {
+  color: var(--ink-faint);
+  font-family: var(--font-num);
+  font-size: var(--fs-micro);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.report-rail__nav > a:hover { color: var(--ink); background: var(--sunken-deep); }
+
+.report-rail__nav > a.is-on {
+  color: var(--accent-deep);
+  background: var(--accent-soft);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.report-rail__nav > a.is-on > i { color: var(--accent); }
+
+/* 自定义播放器：进度条占满侧栏宽度，可拖到任意时刻 */
+.report-audio {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--sp-2) var(--sp-3);
+  margin-top: auto;
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--line);
+  transition: box-shadow .2s ease;
+}
+
+.report-audio.is-seeked {
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+  border-radius: var(--r-sm);
+}
+
+.report-audio__head {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  color: var(--ink-meta);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-label);
+}
+
+.report-audio audio { display: none; }
+
+.report-audio__play {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--accent);
+  transition: background .16s ease;
+}
+
+.report-audio__play:hover { background: var(--accent-deep); }
+
+.report-audio__times {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  align-self: center;
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+.report-audio__times > b {
+  color: var(--ink);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-medium);
+}
+
+.report-audio__times > span {
+  color: var(--ink-meta);
+  font-size: var(--fs-micro);
+}
+
+.report-audio__track {
+  grid-column: 1 / -1;
+  position: relative;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  touch-action: none;
+  border-radius: var(--r-sm);
+}
+
+.report-audio__track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--sunken-deep);
+}
+
+.report-audio__track > i {
+  position: absolute;
+  left: 0;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  pointer-events: none;
+}
+
+.report-audio__track > em {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 1px 4px rgba(16, 26, 47, .2);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.report-audio__track:hover::before,
+.report-audio__track:focus-visible::before { height: 8px; }
+.report-audio__track:hover > i,
+.report-audio__track:focus-visible > i { height: 8px; }
+
+.report-audio__nudge {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: var(--sp-2);
+}
+
+.report-audio__nudge > button {
+  flex: 1;
+  min-height: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-xs);
+  color: var(--ink-soft);
+  background: var(--sunken);
+  font-family: var(--font-num);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.report-audio__nudge > button:hover {
+  color: var(--accent-deep);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.report-main {
+  display: grid;
+  gap: var(--sp-7);
+  min-width: 0;
+}
+
+.report-doc { display: grid; gap: var(--sp-8); min-width: 0; }
+
+/* 分节之间靠留白与细线分隔，不再用「白卡片里再套白卡片」 */
+.report-sect { scroll-margin-top: 92px; }
+
+.subhead {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+  font-size: var(--fs-h3);
+}
+
+.subhead__count {
+  color: var(--ink-meta);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-regular);
+}
+
+/* ════════════════════════════════════════════════════════
+   首屏舞台
+   ════════════════════════════════════════════════════════ */
+
+.report-stage {
+  padding: var(--sp-5) var(--sp-6) var(--sp-6);
+  border-radius: var(--r-lg);
+  color: var(--stage-ink);
+  background:
+    radial-gradient(120% 130% at 88% -20%, rgba(47, 87, 201, .55), transparent 60%),
+    linear-gradient(158deg, var(--stage-2), var(--stage) 62%);
+  box-shadow: var(--shadow-stage);
+}
+
+.report-stage__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding-bottom: var(--sp-5);
+  border-bottom: 1px solid var(--stage-line);
+}
+
+.report-stage__kicker {
+  color: var(--stage-soft);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+  letter-spacing: .06em;
+}
+
+.report-stage__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 302px;
+  align-items: start;
+  gap: var(--sp-7);
+  padding: var(--sp-6) 0;
+}
+
+/* 课题：全页最大字号，一眼定位「这是哪一堂课」 */
+.report-stage__topic {
+  margin: var(--sp-4) 0 var(--sp-3);
+  color: #fff;
+  font-size: var(--fs-display);
+  letter-spacing: var(--ls-display);
+  line-height: 1.06;
+}
+
+/* 一句话总评：主可读字块，仅次于课题 */
+.report-stage__conclusion {
+  max-width: 46ch;
+  color: var(--stage-soft);
+  font-size: clamp(15.5px, 1.5vw, 18px);
+  line-height: 1.66;
+}
+
+.report-stage__proof { margin-top: var(--sp-5); }
+
+.report-stage__proof > span {
+  color: var(--stage-meta);
+  font-family: var(--font-num);
+  font-size: var(--fs-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.report-stage__proof > span + span {
+  padding-left: var(--sp-3);
+  border-left: 1px solid var(--stage-line);
+}
+
+/* 状态 chip（评分态 / 参考档 / 可靠度） */
+.stage-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--stage-line);
+  border-radius: var(--r-pill);
+  color: #fff;
+  background: rgba(255, 255, 255, .08);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+}
+
+.stage-chip--warn {
+  color: #ffe6c8;
+  border-color: rgba(240, 189, 151, .5);
+  background: rgba(240, 189, 151, .14);
+}
+
+/* 首要机会：舞台上唯一的暖色块，整块可点 */
+.focus-card {
+  display: grid;
+  gap: var(--sp-3);
+  width: 100%;
+  padding: var(--sp-5);
+  border: 1px solid rgba(240, 189, 151, .42);
+  border-left: 4px solid #f0a469;
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  background: linear-gradient(150deg, rgba(240, 164, 105, .2), rgba(240, 164, 105, .05));
+  text-align: left;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.focus-card:hover {
+  border-color: rgba(240, 189, 151, .72);
+  background: linear-gradient(150deg, rgba(240, 164, 105, .3), rgba(240, 164, 105, .1));
+  transform: translateY(-2px);
+}
+
+.focus-card__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: #f6c69b;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-label);
+}
+
+.focus-card__text {
+  color: #fff;
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+  line-height: 1.52;
+  letter-spacing: var(--ls-heading);
+}
+
+.focus-card__why {
+  color: var(--stage-soft);
+  font-size: var(--fs-label);
+  line-height: 1.62;
+}
+
+.focus-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-1);
+  color: #ffd7b2;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+}
+
+.focus-card:hover .focus-card__cta { color: #fff; }
+
+.report-stage__notice {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-5);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-sm);
+  color: #ffe6c8;
+  background: rgba(240, 189, 151, .14);
+  font-size: var(--fs-label);
+  line-height: 1.6;
+}
+
+/* 四项事实：大号数值 + 小号标签 */
+.report-stage__facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-2);
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--stage-line);
+}
+
+.stage-fact { display: grid; gap: var(--sp-2); }
+
+.stage-fact__label {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--stage-meta);
+  font-size: var(--fs-label);
+}
+
+.stage-fact__value {
+  color: #fff;
+  font-family: var(--font-num);
+  font-size: 22px;
+  font-weight: var(--fw-medium);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* ════════════════════════════════════════════════════════
+   01 结论与机会：保持 vs 优先处理，左色条对照
+   ════════════════════════════════════════════════════════ */
+
+.verdict-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+
+.verdict {
+  display: grid;
+  gap: var(--sp-3);
+  align-content: start;
+  padding: var(--sp-5);
+  border: 1px solid var(--line);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  background: var(--paper);
+}
+
+.verdict--keep { border-left: 4px solid var(--green); }
+.verdict--focus { border-left: 4px solid var(--orange); }
+
+.verdict__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-label);
+}
+
+.verdict--keep .verdict__label { color: var(--green); }
+.verdict--focus .verdict__label { color: var(--orange); }
+
+.verdict__why {
+  color: var(--ink-soft);
+  font-size: var(--fs-body);
+  line-height: 1.7;
+}
+
+/* ════════════════════════════════════════════════════════
+   03 五维表现
+   ════════════════════════════════════════════════════════ */
+
+.dim-layout {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--sp-6);
+}
+
+.dim-layout__chart {
+  display: grid;
+  place-items: center;
+  padding: var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--sunken);
+}
+
+.dim-list { display: grid; gap: var(--sp-2); }
+
+.dim-row {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-sm);
+  transition: background .16s ease;
+}
+
+.dim-row:hover { background: var(--sunken); }
+
+.dim-row__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+}
+
+.dim-row__head h3 { flex: 1 1 auto; font-size: var(--fs-h3); }
+
+/* 维度代号：中性徽章，不用主色 */
+.dim-row__code {
+  flex: none;
+  padding: 1px var(--sp-2);
+  border-radius: var(--r-xs);
+  color: var(--ink-soft);
+  background: var(--sunken-deep);
+  font-family: var(--font-num);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-bold);
+}
+
+.dim-row__score {
+  flex: none;
+  color: var(--ink);
+  font-family: var(--font-num);
+  font-size: 19px;
+  font-weight: var(--fw-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.dim-row__score > small {
+  color: var(--ink-faint);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-regular);
+}
+
+.dim-meter {
+  height: 5px;
+  border-radius: var(--r-pill);
+  background: var(--sunken-deep);
+  overflow: hidden;
+}
+
+.dim-meter > i {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  transition: width .5s cubic-bezier(.22, .68, .32, 1);
+}
+
+.dim-row__line {
+  color: var(--ink-soft);
+  font-size: var(--fs-body);
+  line-height: 1.65;
+}
+
+/* 未覆盖：灰化并明确标签，不画假数据 */
+.dim-row.is-void .dim-row__head h3 { color: var(--ink-meta); }
+.dim-row.is-void .dim-meter { background: var(--sunken-deep); opacity: .5; }
+.dim-row.is-void .dim-row__line { color: var(--ink-meta); }
+
+/* 证据分组（折叠层内） */
+.evidence-groups { display: grid; gap: var(--sp-5); }
+
+.evidence-groups__title {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+  color: var(--ink);
+  font-size: var(--fs-body);
+}
+
+.evidence-groups section > div + div { margin-top: var(--sp-3); }
+
+/* ════════════════════════════════════════════════════════
+   04 课堂结构
+   ════════════════════════════════════════════════════════ */
+
+.stage-balance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-sm);
+  background: var(--sunken);
+  color: var(--ink-soft);
+  font-size: var(--fs-label);
+}
+
+.stage-balance > svg { color: var(--yellow); }
+.stage-balance--ok { color: var(--green); background: var(--green-soft); }
+.stage-balance--ok > svg { color: var(--green); }
+
+.stage-balance .tag > em {
+  color: inherit;
+  font-style: normal;
+  font-weight: var(--fw-regular);
+  opacity: .78;
+}
+
+/* 逐环节时间轴 */
+.timeline { display: grid; gap: var(--sp-5); }
+
+.timeline > li {
+  display: grid;
+  gap: var(--sp-2);
+  padding-left: var(--sp-5);
+  border-left: 2px solid var(--line);
+  position: relative;
+}
+
+.timeline > li::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: -5px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.timeline__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+}
+
+.timeline__head > strong { color: var(--ink); font-size: var(--fs-h3); }
+
+.timeline__line { color: var(--ink-soft); line-height: 1.68; }
+
+/* ════════════════════════════════════════════════════════
+   05 声音与节奏：指标卡结论先行
+   ════════════════════════════════════════════════════════ */
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(258px, 1fr));
+  gap: var(--sp-3);
+}
+
+.metric-card {
+  display: grid;
+  gap: var(--sp-3);
+  align-content: start;
+  padding: var(--sp-4);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+}
+
+.metric-card--green { border-top-color: var(--green); }
+.metric-card--yellow { border-top-color: var(--yellow); }
+.metric-card--orange { border-top-color: var(--orange); }
+
+.metric-card__label {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--ink-meta);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-label);
+}
+
+/* 人话结论是这张卡的主角 */
+.metric-card__headline {
+  color: var(--ink);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+  line-height: 1.55;
+  letter-spacing: var(--ls-heading);
+}
+
+/* 归因图钉 */
+.pin-block { display: grid; gap: var(--sp-4); }
+
+.pin-block__title {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-h3);
+}
+
+.pin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--sp-3);
+}
+
+.pin-card {
+  display: grid;
+  gap: var(--sp-3);
+  align-content: start;
+  padding: var(--sp-4);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--r-sm);
+  background: linear-gradient(160deg, var(--accent-soft), var(--paper) 72%);
+}
+
+.pin-card__time {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  justify-self: start;
+  padding: 2px var(--sp-2);
+  border-radius: var(--r-xs);
+  color: var(--accent-deep);
+  background: var(--paper);
+  font-family: var(--font-num);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.pin-card__time:hover { color: #fff; background: var(--accent); }
+
+.pin-card__ask { display: grid; gap: var(--sp-3); }
+.pin-card__ask > p { color: var(--ink-soft); font-size: var(--fs-label); }
+.pin-card__result { display: grid; gap: var(--sp-3); justify-items: start; }
+
+/* 指标明细表 */
+.metric-table { font-size: var(--fs-label); }
+
+.metric-table th,
+.metric-table td {
+  padding: var(--sp-3) var(--sp-3);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.metric-table thead th {
+  color: var(--ink-meta);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-label);
+}
+
+.metric-table tbody th { color: var(--ink); font-weight: var(--fw-bold); }
+.metric-table tbody tr:hover { background: var(--sunken); }
+.metric-table td.tnum { color: var(--ink-body); }
+
+/* ════════════════════════════════════════════════════════
+   06 内容参照：知识点覆盖清单
+   ════════════════════════════════════════════════════════ */
+
+.coverage { display: grid; gap: 1px; }
+
+.coverage > li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-sm);
+  background: var(--sunken);
+  color: var(--ink-meta);
+}
+
+.coverage > li > svg { color: var(--ink-faint); }
+.coverage > li.is-covered { color: var(--ink-body); background: var(--green-soft); }
+.coverage > li.is-covered > svg { color: var(--green); }
+
+.coverage__kp {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+}
+
+.coverage__kp > em { font-style: normal; }
+
+.coverage__seek {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: 2px var(--sp-2);
+  border-radius: var(--r-xs);
+  color: var(--accent-deep);
+  background: var(--paper);
+  font-family: var(--font-num);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.coverage__seek:hover { color: #fff; background: var(--accent); }
+
+/* ════════════════════════════════════════════════════════
+   07 训练计划：序号超大、现象作标题、四段式定义列表
+   ════════════════════════════════════════════════════════ */
+
+.plan { display: grid; gap: var(--sp-4); }
+
+.plan-card {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: var(--sp-4);
+  padding: var(--sp-5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--paper);
+}
+
+.plan-card.is-primary {
+  border-color: var(--orange-line);
+  background: linear-gradient(168deg, var(--orange-soft), var(--paper) 42%);
+}
+
+.plan-card__aside { display: grid; gap: var(--sp-2); justify-items: start; align-content: start; }
+
+.plan-card__no {
+  color: var(--line-strong);
+  font-family: var(--font-num);
+  font-size: 34px;
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: .9;
+}
+
+.plan-card.is-primary .plan-card__no { color: var(--orange-line); }
+
+.plan-card__body { display: grid; gap: var(--sp-4); min-width: 0; }
+
+/* 四段式：dt 极短作标签，dd 是正文主体 */
+.plan-steps { display: grid; gap: var(--sp-3); }
+
+.plan-steps > div {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: var(--sp-4);
+  align-items: baseline;
+}
+
+.plan-steps dt {
+  color: var(--ink-meta);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-label);
+}
+
+.plan-steps dd {
+  color: var(--ink-body);
+  font-size: var(--fs-body);
+  line-height: 1.72;
+}
+
+/* 刻意练习是唯一要立刻执行的一段，给底色 */
+.plan-steps > div.is-drill {
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-sm);
+  background: var(--sunken);
+}
+
+.plan-steps > div.is-drill dt { color: var(--accent-deep); }
+.plan-steps > div.is-drill dd { color: var(--ink); font-weight: var(--fw-bold); }
+
+/* 下一步行动条 */
+.next-step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.next-step .eyebrow { margin-bottom: var(--sp-2); }
+.next-step strong { display: block; color: var(--ink); }
+
+/* 页脚：脚注级，不抢正文 */
+.report-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--line);
+  color: var(--ink-meta);
+  font-size: var(--fs-micro);
+}
+
+/* ════════════════════════════════════════════════════════
+   弹窗内的统计条
+   ════════════════════════════════════════════════════════ */
+
+.dialog-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  border-radius: var(--r-sm);
+  background: var(--sunken);
+}

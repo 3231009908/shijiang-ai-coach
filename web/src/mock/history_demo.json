@@ -1,0 +1,17 @@
+{
+  "items": [
+    {"report_id": "demo-001", "topic": "小数的意义", "created_at": "2026-07-25T20:10:00", "ref_band": "B", "score_status": "完整评分", "focus_text": "压缩新授环节", "focus_resolved": null},
+    {"report_id": "demo-000", "topic": "圆的面积", "created_at": "2026-07-22T19:00:00", "ref_band": "C", "score_status": "完整评分", "focus_text": "提问后留白再复述", "focus_resolved": true}
+  ],
+  "radar_series": [
+    {"created_at": "2026-07-22", "A1": 4.0, "A2": 3.5, "A3": 3.5, "A4": 3.5, "A5": 3.0},
+    {"created_at": "2026-07-25", "A1": 4.5, "A2": 4.0, "A3": 4.5, "A4": 3.5, "A5": 3.5}
+  ],
+  "focus_loop": [
+    {"from": "demo-000", "focus": "提问后留白再复述", "to": "demo-001", "result_text": "本次A3互动 3.5→4.5，达标 ✓", "resolved": true}
+  ],
+  "pattern_stats": [
+    {"pattern": "作业笼统", "count": 2, "improved": false},
+    {"pattern": "口误重启", "count": 1, "improved": true}
+  ]
+}

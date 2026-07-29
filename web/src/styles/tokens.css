@@ -1,0 +1,111 @@
+/* 设计系统唯一来源。改任何视觉先改这里，不要在组件里写字面值。
+   颜色语义：绿=保持 / 黄=可优化 / 橙=优先处理。全站禁用红色作为评价语义。 */
+
+:root {
+  color-scheme: light;
+
+  /* ── 字体族 ────────────────────────────────────────────────
+     Inter 放在首位且不含汉字字形，因此拉丁字母与数字走 Inter，
+     汉字自动回退到系统字体。数字由此获得真字重与等宽对齐。 */
+  --font-sans:
+    "Inter Variable", Inter, "PingFang SC", "HarmonyOS Sans SC",
+    "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  --font-num: "Inter Variable", Inter, ui-monospace, sans-serif;
+
+  /* ── 字号：7 级，下限 12px（时间戳等元信息用 --fs-micro） ──── */
+  --fs-display: clamp(32px, 4.2vw, 50px);
+  --fs-h1: clamp(25px, 2.6vw, 31px);
+  --fs-h2: 20px;
+  --fs-h3: 16px;
+  --fs-body: 14.5px;
+  --fs-label: 12.5px;
+  --fs-micro: 11.5px;
+
+  /* ── 字重：汉字实际只有 400/700 两档可用，中间值会被系统吸附。
+     层级靠字号、字色、留白与底色表达，不靠更多字重。 ────────── */
+  --fw-regular: 400;
+  --fw-medium: 500; /* 仅拉丁与数字有真实中间字重 */
+  --fw-bold: 700;
+
+  /* ── 行高 ─────────────────────────────────────────────── */
+  --lh-tight: 1.18;
+  --lh-snug: 1.35;
+  --lh-body: 1.72;
+
+  /* ── 字距 ─────────────────────────────────────────────── */
+  --ls-display: -0.022em;
+  --ls-heading: -0.012em;
+  --ls-label: 0.02em;
+
+  /* ── 墨色阶（偏冷中性，正文与标题拉开明度差） ─────────────── */
+  --ink: #101a2f;
+  --ink-body: #2c3a52;
+  --ink-soft: #55637c;
+  --ink-meta: #7c889c;
+  --ink-faint: #a3adbe;
+
+  /* ── 表面 ─────────────────────────────────────────────── */
+  --paper: #fff;
+  --bg: #f4f6fa;
+  --sunken: #eff3f9;
+  --sunken-deep: #e7edf6;
+  --line: #e3e9f2;
+  --line-strong: #ccd6e4;
+
+  /* 深色舞台：报告首屏用，制造与白色正文区的强对比 */
+  --stage: #14203a;
+  --stage-2: #1d2c4b;
+  --stage-line: rgba(255, 255, 255, .14);
+  --stage-ink: #fff;
+  --stage-soft: rgba(255, 255, 255, .72);
+  --stage-meta: rgba(255, 255, 255, .5);
+
+  /* ── 主色 ─────────────────────────────────────────────── */
+  --accent: #2f57c9;
+  --accent-deep: #21409c;
+  --accent-soft: #eaf0ff;
+  --accent-line: #bacaf2;
+
+  /* ── 评价语义三色（文字色已满足 4.5:1 对比） ──────────────── */
+  --green: #10745a;
+  --green-soft: #e4f3ee;
+  --green-line: #a9d8c8;
+  --yellow: #8a6410;
+  --yellow-soft: #fdf3da;
+  --yellow-line: #e6cd8e;
+  --orange: #b8531c;
+  --orange-soft: #fdeadd;
+  --orange-line: #f0bd97;
+
+  /* ── 参照材料（永不计分）专用紫，与评价三色区隔 ──────────── */
+  --ref: #5f51a0;
+  --ref-soft: #f0eefa;
+  --ref-line: #cdc5ea;
+
+  /* ── 圆角 ─────────────────────────────────────────────── */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-pill: 999px;
+
+  /* ── 阴影：只两级，避免卡片层级靠阴影堆叠 ─────────────────── */
+  --shadow-sm: 0 1px 2px rgba(16, 26, 47, .04), 0 6px 20px rgba(16, 26, 47, .05);
+  --shadow-md: 0 2px 6px rgba(16, 26, 47, .05), 0 18px 44px rgba(16, 26, 47, .10);
+  --shadow-stage: 0 24px 60px rgba(20, 32, 58, .28);
+
+  /* ── 间距节奏（4px 基准） ──────────────────────────────── */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 22px;
+  --sp-6: 30px;
+  --sp-7: 40px;
+  --sp-8: 56px;
+  --sp-9: 76px;
+
+  /* ── 布局 ─────────────────────────────────────────────── */
+  --page-max: 1320px;
+  --measure: 62ch; /* 正文最佳阅读宽度，防止长段落横跨整屏 */
+}

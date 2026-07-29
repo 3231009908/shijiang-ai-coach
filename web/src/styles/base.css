@@ -1,0 +1,114 @@
+/* 重置与全局排版基座。这里只定义元素默认值，不定义任何组件外观。 */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  /* 锚点跳转时给固定顶栏留出空间 */
+  scroll-padding-top: 96px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--ink-body);
+  background: var(--bg);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body.is-modal-open { overflow: hidden; }
+
+/* ── 标题：字号与字色共同承担层级，字重只用 700 ────────────── */
+h1, h2, h3, h4, h5 {
+  margin: 0;
+  color: var(--ink);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-heading);
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--fs-h1); line-height: var(--lh-tight); letter-spacing: var(--ls-display); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+h4 { font-size: var(--fs-body); }
+
+p { margin: 0; }
+
+/* 长中文没有空格断点，允许必要时断行以免溢出容器 */
+h1, h2, h3, h4, p, li, dd, blockquote { overflow-wrap: anywhere; }
+
+ul, ol { margin: 0; padding: 0; list-style: none; }
+dl, dd, dt, figure, blockquote { margin: 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-deep); }
+
+img, svg { max-width: 100%; display: block; }
+
+button, textarea, input, select {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  font-family: inherit;
+}
+button { border: 0; background: none; cursor: pointer; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: not-allowed; opacity: .5; }
+
+textarea { resize: vertical; }
+
+table { border-collapse: collapse; width: 100%; }
+
+/* ── 焦点环：全站统一，可见且不破坏布局 ────────────────────── */
+:where(button, a, summary, textarea, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--r-xs);
+}
+
+/* 折叠三角由组件自绘，去掉浏览器默认标记 */
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::marker { content: ""; }
+
+/* ── 数字与拉丁文：等宽对齐，让分数与指标能按列比较 ─────────── */
+.num,
+.tnum {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ── 通用工具类（数量受控，不做原子化 CSS） ────────────────── */
+.center { text-align: center; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
