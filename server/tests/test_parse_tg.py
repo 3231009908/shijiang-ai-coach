@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from deliver.scripts.parse_tg import analyze
+from engine.acoustic.parse_tg import analyze
 
 
 TEXTGRID_WITHOUT_TRAILING_SILENCE = """File type = "ooTextFile"
